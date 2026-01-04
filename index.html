@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poster Beraneka Ragam Interaktif</title>
+    <style>
+        /* --- CSS SETUP --- */
+        :root {
+            --bg-color: #f4f1ea;
+            --text-color: #2d3436;
+            --shadow-soft: 0 4px 6px rgba(0,0,0,0.1);
+            --shadow-hover: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            /* Memberikan tekstur halus pada latar belakang */
+            background-image: radial-gradient(#dcd6cb 1px, transparent 1px);
+            background-size: 16px 16px;
+            margin: 0;
+            padding: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        /* Bingkai Utama Poster */
+        .poster-frame {
+            background: #fff;
+            padding: 25px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            border-radius: 15px;
+            max-width: 1000px;
+            width: 100%;
+            border: 4px solid #2d3436;
+            position: relative;
+        }
+
+        /* Judul Poster dengan Efek Gradien Teks */
+        .poster-title {
+            text-align: center;
+            font-size: 3rem;
+            margin: 0 0 30px 0;
+            text-transform: uppercase;
+            font-weight: 900;
+            letter-spacing: 1px;
+            background: linear-gradient(45deg, #0984e3, #e84393, #fbc531, #00b894);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- GRID LAYOUT UTAMA --- */
+        .poster-grid {
+            display: grid;
+            /* Grid responsif: membuat kolom sebanyak mungkin dengan lebar min 180px */
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            /* Tinggi baris dasar */
+            grid-auto-rows: 180px;
+            /* 'dense' sangat penting untuk mengisi celah kosong agar mirip masonry */
+            grid-auto-flow: dense;
+            gap: 20px;
+        }
+
+        /* --- GAYA UBIN (TILES) --- */
+        .tile {
+            background: #ecf0f1;
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--text-color);
+            box-shadow: var(--shadow-soft);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            position: relative;
+            cursor: default;
+        }
+
+        /* Efek Hover pada Ubin */
+        .tile:hover {
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: var(--shadow-hover);
+            z-index: 5; /* Agar ubin yang di-hover muncul di depan */
+        }
+
+        /* --- VARIASI UKURAN UBIN (Defined in HTML classes) --- */
+        .tile.wide { grid-column: span 2; }
+        .tile.tall { grid-row: span 2; }
+        .tile.big { grid-column: span 2; grid-row: span 2; }
+
+        /* --- JENIS UBIN: TEKS (Interaktif) --- */
+        .tile.text-tile {
+            background: #fff;
+            border: 2px solid #2d3436;
+            flex-direction: column;
+            cursor: pointer; /* Menunjukkan bisa diklik */
+            justify-content: space-between;
+        }
+
+        .tile-content {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.2s ease-in-out;
+        }
+
+        .click-hint {
+            font-size: 0.7rem;
+            color: #b2bec3;
+            text-transform: uppercase;
+            margin-top: 10px;
+        }
+
+        /* --- JENIS UBIN: BENTUK (Warna Dinamis via JS) --- */
+        .tile.shape-tile {
+            color: white;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+            font-size: 1.8rem;
+            border: none;
+        }
+
+        /* --- JENIS UBIN: POLA STATIS (CSS Patterns) --- */
+        .tile.pattern-dots {
+             background-color: #dfe6e9;
+             background-image: radial-gradient(#636e72 2px, transparent 2px);
+             background-size: 20px 20px;
+        }
+        .tile.pattern-stripes {
+            background: repeating-linear-gradient(
+                45deg,
+                #74b9ff,
+                #74b9ff 10px,
+                #0984e3 10px,
+                #0984e3 20px
+            );
+            color: white;
+            text-shadow: 1px 1px 2px black;
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 768px) {
+            .poster-title { font-size: 2rem; }
+            .poster-grid { 
+                grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+                grid-auto-rows: 140px;
+                gap: 10px;
+            }
+            body { padding: 15px; }
+            /* Pada layar kecil, reset ubin besar agar tidak merusak layout */
+            .tile.wide, .tile.tall, .tile.big { grid-column: span 1; grid-row: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="poster-frame">
+        <h1 class="poster-title">Mozaik Keberagaman</h1>
+        
+        <div class="poster-grid">
+            <div class="tile text-tile wide" data-type="quote">
+                <div class="tile-content">"Keragaman adalah kekuatan, bukan kelemahan."</div>
+                <div class="click-hint">Klik untuk ganti</div>
+            </div>
+            
+            <div class="tile shape-tile" data-label="Harmoni">Harmoni</div>
+            
+            <div class="tile pattern-dots tall">Pola Pikir</div>
+            
+            <div class="tile shape-tile wide" data-label="Budaya">Warna-warni Budaya</div>
+            
+            <div class="tile text-tile big" data-type="fact">
+                <div class="tile-content">Indonesia adalah negara kepulauan terbesar di dunia dengan lebih dari 17.000 pulau.</div>
+                <div class="click-hint">Klik untuk fakta baru</div>
+            </div>
+            
+            <div class="tile shape-tile" data-label="Sinergi">Sinergi</div>
+            
+            <div class="tile pattern-stripes">Dinamika</div>
+            
+            <div class="tile shape-tile tall" data-label="Persatuan">Persatuan</div>
+            
+            <div class="tile text-tile wide" data-type="quote">
+                <div class="tile-content">"Kita berbeda, tapi kita satu tujuan."</div>
+                <div class="click-hint">Klik untuk ganti</div>
+            </div>
+            
+            <div class="tile shape-tile" data-label="Kreativitas">Kreativitas</div>
+             <div class="tile pattern-dots">Unik</div>
+        </div>
+    </div>
+
+    <script>
+        // --- JAVASCRIPT UNTUK INTERAKTIVITAS ---
+
+        // 1. Data Content Pool (Kumpulan Data untuk Teks)
+        const quotesData = [
+            "Keragaman adalah bumbu kehidupan.",
+            "Perbedaan membuat kita unik, persatuan membuat kita kuat.",
+            "Hargai perbedaan, rayakan kebersamaan.",
+            "Dunia menjadi indah karena penuh warna yang berbeda.",
+            "Toleransi adalah kunci perdamaian dalam keberagaman."
+        ];
+
+        const factsData = [
+            "Indonesia memiliki lebih dari 700 bahasa daerah yang aktif.",
+            "Hutan hujan tropis Indonesia adalah salah satu paru-paru dunia.",
+            "Rendang dari Indonesia pernah dinobatkan sebagai makanan terenak di dunia.",
+            "Batik Indonesia diakui UNESCO sebagai Warisan Kemanusiaan.",
+            "Tari Saman dari Aceh diakui UNESCO sebagai Warisan Budaya Takbenda."
+        ];
+
+        // 2. Fungsi Pembantu: Menghasilkan Warna Gradien Acak
+        function generateRandomGradient() {
+            // Menghasilkan dua warna HSL (Hue, Saturation, Lightness) yang harmonis
+            const h1 = Math.floor(Math.random() * 360);
+            const h2 = (h1 + Math.floor(Math.random() * 60) + 30) % 360; // Warna kedua berjarak 30-90 derajat di roda warna
+            
+            const color1 = `hsl(${h1}, 75%, 55%)`;
+            const color2 = `hsl(${h2}, 80%, 45%)`;
+            
+            // Menghasilkan arah gradien acak
+            const angle = Math.floor(Math.random() * 360);
+            
+            return `linear-gradient(${angle}deg, ${color1}, ${color2})`;
+        }
+
+
+        // ==========================================
+        // INISIALISASI (Dijalankan saat halaman dimuat)
+        // ==========================================
+
+        // A. Mewarnai Ubin Bentuk (Shape Tiles) secara dinamis
+        const shapeTiles = document.querySelectorAll('.shape-tile');
+        
+        shapeTiles.forEach(tile => {
+            // Terapkan gradien acak
+            tile.style.background = generateRandomGradient();
+            
+            // Tambahkan sedikit rotasi acak agar terlihat lebih organik
+            const randomRotate = (Math.random() * 4) - 2; // Rotasi tipis antara -2 dan 2 derajat
+            tile.style.transform = `rotate(${randomRotate}deg)`;
+        });
+
+        // B. Menambahkan Interaksi Klik pada Ubin Teks
+        const textTiles = document.querySelectorAll('.text-tile');
+
+        textTiles.forEach(tile => {
+            tile.addEventListener('click', function() {
+                const contentArea = this.querySelector('.tile-content');
+                const dataType = this.getAttribute('data-type');
+                let newDataArray;
+
+                // Tentukan array data mana yang akan digunakan berdasarkan atribut HTML
+                if (dataType === 'quote') {
+                    newDataArray = quotesData;
+                } else {
+                    newDataArray = factsData;
+                }
+
+                // Pilih konten acak dari array yang sesuai
+                const randomIndex = Math.floor(Math.random() * newDataArray.length);
+                const newText = newDataArray[randomIndex];
+
+                // Animasi fade-out sederhana sebelum mengganti teks
+                contentArea.style.opacity = 0;
+                
+                setTimeout(() => {
+                    contentArea.textContent = newText;
+                    // Animasi fade-in setelah teks diganti
+                    contentArea.style.opacity = 1;
+                }, 200); // Waktu tunggu sesuai durasi transisi CSS
+            });
+        });
+
+    </script>
+</body>
+</html>
